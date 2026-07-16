@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { profile } from '../data/content'
+import profilePhoto from '../assets/profile.jpeg'
 import './About.css'
 
 const fadeUp = {
@@ -20,7 +21,7 @@ export default function About() {
         >
           <div className="about-card">
             <div className="about-card-initial">
-              <img className="about-card-image" style={{ maskImage: 'radial-gradient(black 55%, transparent)' }} src="src/assets/profile.jpeg" alt="Jared Martínez" />
+              <img className="about-card-image" style={{ maskImage: 'radial-gradient(black 55%, transparent)' }} src={profilePhoto} alt="Jared Martínez" />
             </div>
           </div>
           <div className="about-visual-ring" aria-hidden="true" />

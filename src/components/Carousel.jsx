@@ -48,6 +48,18 @@ export default function Carousel() {
     setSlideIndex((prev) => (prev + delta + totalSlides) % totalSlides)
   }
 
+  // Si ya estás en el primer/último slide de la publicación, seguir en esa dirección
+  // pasa a la publicación anterior/siguiente en vez de quedarse sin hacer nada.
+  const stepSlideOrPost = (delta) => {
+    const atLastSlide = delta > 0 && slideIndex >= totalSlides - 1
+    const atFirstSlide = delta < 0 && slideIndex <= 0
+    if (atLastSlide || atFirstSlide) {
+      stepPost(delta)
+    } else {
+      stepSlide(delta)
+    }
+  }
+
   useEffect(() => {
     if (isPaused) return undefined
     const timer = setInterval(() => {
@@ -113,12 +125,12 @@ export default function Carousel() {
                     animate="center"
                     exit="exit"
                     transition={{ duration: 0.4, ease: 'easeInOut' }}
-                    drag={totalSlides > 1 ? 'x' : false}
+                    drag="x"
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={0.2}
                     onDragEnd={(_, info) => {
-                      if (info.offset.x < -60) stepSlide(1)
-                      else if (info.offset.x > 60) stepSlide(-1)
+                      if (info.offset.x < -60) stepSlideOrPost(1)
+                      else if (info.offset.x > 60) stepSlideOrPost(-1)
                     }}
                   >
                     {slide.image && <img src={slide.image} alt={post.title} className="ig-slide-image" />}
@@ -138,22 +150,22 @@ export default function Carousel() {
                   </a>
                 )}
 
+                <button
+                  className="ig-tap-zone ig-tap-zone-left"
+                  onClick={() => stepSlideOrPost(-1)}
+                  aria-label="Anterior"
+                />
+                <button
+                  className="ig-tap-zone ig-tap-zone-right"
+                  onClick={() => stepSlideOrPost(1)}
+                  aria-label="Siguiente"
+                />
+
                 {totalSlides > 1 && (
                   <>
                     <span className="ig-counter-badge">
                       {slideIndex + 1}/{totalSlides}
                     </span>
-
-                    <button
-                      className="ig-tap-zone ig-tap-zone-left"
-                      onClick={() => stepSlide(-1)}
-                      aria-label="Página anterior de la publicación"
-                    />
-                    <button
-                      className="ig-tap-zone ig-tap-zone-right"
-                      onClick={() => stepSlide(1)}
-                      aria-label="Página siguiente de la publicación"
-                    />
 
                     <button
                       className="ig-slide-arrow ig-slide-arrow-left"
