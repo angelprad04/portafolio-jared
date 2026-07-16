@@ -33,7 +33,9 @@
   display: block;
   overflow: hidden;
   border-radius: inherit;
-  background-image: url('src/assets/profile.jpeg');
+  background-image: url('../assets/profile.jpeg');
+  background-size: cover;
+  background-position: center;
 }
 
 .about-card-image {

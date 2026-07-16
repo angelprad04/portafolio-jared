@@ -132,6 +132,11 @@ export default function Carousel() {
                       if (info.offset.x < -60) stepSlideOrPost(1)
                       else if (info.offset.x > 60) stepSlideOrPost(-1)
                     }}
+                    onClick={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect()
+                      const isRightHalf = e.clientX - rect.left > rect.width / 2
+                      stepSlideOrPost(isRightHalf ? 1 : -1)
+                    }}
                   >
                     {slide.image && <img src={slide.image} alt={post.title} className="ig-slide-image" />}
                   </motion.div>
@@ -149,17 +154,6 @@ export default function Carousel() {
                     <FiArrowUpRight />
                   </a>
                 )}
-
-                <button
-                  className="ig-tap-zone ig-tap-zone-left"
-                  onClick={() => stepSlideOrPost(-1)}
-                  aria-label="Anterior"
-                />
-                <button
-                  className="ig-tap-zone ig-tap-zone-right"
-                  onClick={() => stepSlideOrPost(1)}
-                  aria-label="Siguiente"
-                />
 
                 {totalSlides > 1 && (
                   <>

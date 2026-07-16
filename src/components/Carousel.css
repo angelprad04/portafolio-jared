@@ -147,26 +147,6 @@
   backdrop-filter: blur(6px);
 }
 
-.ig-tap-zone {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 38%;
-  z-index: 1;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-}
-
-.ig-tap-zone-left {
-  left: 0;
-}
-
-.ig-tap-zone-right {
-  right: 0;
-}
-
 .ig-slide-arrow {
   position: absolute;
   top: 50%;
