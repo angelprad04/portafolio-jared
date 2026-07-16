@@ -93,6 +93,8 @@ export default function Carousel() {
           className="ig-carousel"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
         >
           <button
             className="ig-nav-btn ig-nav-btn-left"
@@ -128,9 +130,11 @@ export default function Carousel() {
                     drag="x"
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={0.2}
+                    onDragStart={() => setIsPaused(true)}
                     onDragEnd={(_, info) => {
                       if (info.offset.x < -60) stepSlideOrPost(1)
                       else if (info.offset.x > 60) stepSlideOrPost(-1)
+                      setIsPaused(false)
                     }}
                     onClick={(e) => {
                       const rect = e.currentTarget.getBoundingClientRect()
